@@ -47,7 +47,7 @@ var opts []options
 var test = func(options ...option) func(param1, want string) func(*testing.T) {
     return func(param1, want string) func(*testing.T)  {
         return func(t *testing.T) {
-        for _, opt := range options {
+            for _, opt := range options {
                 opt(t)
             }
             
