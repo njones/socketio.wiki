@@ -19,7 +19,7 @@ for _, test := range tests {
 
 This is a best practice in Go, using a table driven test[^fn1] design, and it has several things right. The tests are `named` and processed using `t.Run` to run the tests as sub-tests. Using an assert library provides consistency across` t.Error` messages. Using a struct array to manage the tests gives a quick view in the the parameters that are being tested.
 
-However, there is some room for improvement.
+*__However, there is some room for improvement.__*
 
 A more recent way of writing tests using  closure based testing has written about by Jack Lamond[^fn2] requires a bit less boilerplate with additional benefits. The tests moved to this format look like the following:
 
@@ -36,7 +36,7 @@ t.run("<name>", test(param1, want))
 
 As the above example shows, there's a lot to like about the style. It's an underrated feature that the test code can actually be at the top of the function; making it easy to see what is being tested without scrolling through all of the testing parameters first. It's easy to add new tests that run in their own sub-test using the t.run directly outside of the parameters struct. It also allows the parameters of what will be tested to be shown clearly, outside of a block the array of parameters that table-driven tests promote.
 
-With some modifications there could be room to do even better:
+*__With some modifications there could be room to do even better.__*
 
 All test cases in the njones/socketio project will be updated to basically follow the format below:
 
