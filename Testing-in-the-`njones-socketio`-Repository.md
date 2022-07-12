@@ -12,8 +12,8 @@ var tests = []struct{
 for _, test := range tests {
     t.Run(test.name, func(t *testing.T) {
         a := doSomething(test.param1)
-            assert.Equal(t, test.want, a)
-        })
+        assert.Equal(t, test.want, a)
+    })
 }
 ```
 
@@ -34,7 +34,7 @@ var test = func(param1, want string) func(*testing.T) {
 t.run("<name>", test(param1, want))
 ```
 
-As the above example shows, there's a lot to like about the style. It's an underrated feature that the test code can actually be at the top of the function; making it easy to see what is being tested without scrolling through all of the testing parameters first. It's easy to add new tests that run in their own sub-test using the t.run directly outside of the parameters struct. It also allows the parameters of what will be tested to be shown clearly, outside of a block the array of parameters that table-driven tests promote.
+As the above example shows, there's a lot to like about the style. It's an underrated feature that the test code can actually be at the top of the function; making it easy to see what is being tested without scrolling through all of the testing parameters first. It's easy to add new tests that run in their own sub-test using the `t.run` directly outside of the parameters struct. It also allows the parameters of what will be tested to be shown clearly, outside of a block the array of parameters that table-driven tests promote.
 
 *__With some modifications there could be room to do even better.__*
 
