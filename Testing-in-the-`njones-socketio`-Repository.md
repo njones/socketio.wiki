@@ -72,13 +72,18 @@ This is a mix between the two styles of table-driven and closure driven testing.
 
 **The biggest benefits of writing tests in this manner are:**
 
-- The test function can still be at the top of the test function
-- Closures can be used to encapsulate test parameters
-- The map keeps the name of the test out of the struct and ensures unique test names
-- The map runs slightly differently each time, making sure no tests depend on each other
+- Closures can be used to encapsulate complex test parameters.
+- The map keeps the name of the test out of the struct and ensures unique test names.
+- The map runs slightly differently each time, making sure no tests depend on each other.
 - The` t.run` can still be called outside of the loop, so adding a test quickly can be achieved.
 - The function inside of the map that provides the test parameters can hold closure values for more flexibility.
-- The code is clearly separated between "the test", "the test parameters" and "the test runner"
+- The code is clearly separated between "the test case", "the test parameters" and "the test runner".
+- The "test parameters" can be used over multiple different "test cases".
+
+Somethings that can be done, but haven't been used in the current tests are:
+
+- The `t.Run` test function can still be at used for one off tests or tests that should be ordered.
+- The "test parameters" function can directly hold asserts, to help pinpoint tricky failures.
 
 There is an added options function that can be used to control which tests are run based on outside factors. For an example a `runTests("<name")` function can provide functionality where only that test is run and all other are skipped using the `t.SkipNow()` function. This provides the additional benefits:
 
