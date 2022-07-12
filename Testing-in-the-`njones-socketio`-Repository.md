@@ -1,4 +1,4 @@
-Introducing a new style of writing tests in the socketio package. This update will help writing tests for the package clean and consistent. This should allow people new to the page to quickly understand what's going on so they can help in efforts to provide comprehensive testing. 
+Introducing [a new style of writing tests in the socketio package](https://github.com/njones/socketio/pull/9). This update will help writing tests for the package clean and consistent. This should allow people new to the page to quickly understand what's going on so they can help in efforts to provide comprehensive testing. 
 
 The current tests in the project usually follow the format:
 
