@@ -43,7 +43,7 @@ All test cases in the njones/socketio project will be updated to basically follo
 ```go
 var opts []options
 
-// tests
+// tests cases
 var test = func(options ...option) func(param1, want string) func(*testing.T) {
     return func(param1, want string) func(*testing.T)  {
         return func(t *testing.T) {
@@ -57,7 +57,7 @@ var test = func(options ...option) func(param1, want string) func(*testing.T) {
     }
 }
 
-// test cases
+// test parameters
 tests := map[string]func() (param1, want string) {
     "<name>": func() (param1, want string) { return param1, want },
 }
